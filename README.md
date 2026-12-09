@@ -44,3 +44,16 @@ GlassDesk 是一个只面向 Windows 11 的常驻桌面文件整理工具原型�
 5. 扩展能力：规则整理、撤销日志、更多容器和多屏布局记忆。
 
 源码构建：`dotnet restore src/GlassDesk/GlassDesk.csproj --configfile NuGet.Config`，然后 `dotnet build src/GlassDesk/GlassDesk.csproj --no-restore -p:Platform=x64`。构建不会启动应用。
+
+
+## 测试版下载
+
+
+
+## Beta Download
+
+- Windows 11 x64 package: https://github.com/lblhnkg/GlassDesk/releases/download/v0.1.0-beta/GlassDesk-win-x64-v010beta.zip
+- Source archive: https://github.com/lblhnkg/GlassDesk/releases/download/v0.1.0-beta/GlassDesk-source.zip
+- Tester feedback: https://github.com/lblhnkg/GlassDesk/issues/1
+
+SHA-256: F885BEF02691F9FD7002910B91A8F5AE2B4D9C90D8ADF6B6DA875B7F350A721E
