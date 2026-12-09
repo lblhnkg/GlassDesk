@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="LayoutTests.cs" />
+    <Compile Include="SettingsTests.cs" />
+    <Compile Include="FileOperationTests.cs" />
+    <Compile Include="..\src\GlassDesk\Core\FolderLayoutEngine.cs" Link="Core\FolderLayoutEngine.cs" />
+    <Compile Include="..\src\GlassDesk\Models\FileItem.cs" Link="Models\FileItem.cs" />
+    <Compile Include="..\src\GlassDesk\Models\GlassDeskSettings.cs" Link="Models\GlassDeskSettings.cs" />
+    <Compile Include="..\src\GlassDesk\Services\FileOperationService.cs" Link="Services\FileOperationService.cs" />
+  </ItemGroup>
+</Project>
