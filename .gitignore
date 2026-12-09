@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+.artifacts/
+artifacts/
+TestResults/
+node_modules/
+.npm-cache/
+.dotnet-home/
+.nuget-packages/
+.nuget-cache/
+tools/video-inspect/*.jpg
