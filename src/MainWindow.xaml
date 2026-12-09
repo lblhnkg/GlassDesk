@@ -1,0 +1,67 @@
+<Window
+    x:Class="GlassDesk.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid x:Name="Root" Background="Transparent" AllowDrop="True" DragOver="Root_DragOver" DragLeave="Root_DragLeave" Drop="Root_Drop">
+        <Border x:Name="GlassSurface"
+                Margin="1"
+                CornerRadius="24"
+                Background="#27FFFFFF"
+                BorderBrush="#B8FFFFFF"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="44" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="20" />
+                </Grid.RowDefinitions>
+                <Grid x:Name="Header" Grid.Row="0" Padding="18,0,12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="FolderTitle" VerticalAlignment="Center" Foreground="#F6FFFFFF" FontSize="15" FontWeight="SemiBold" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                        <Button x:Name="ChooseFolderButton" Click="ChooseFolderButton_Click" Content="＋" FontSize="16" Padding="6,0" Background="Transparent" BorderThickness="0" Foreground="#F6FFFFFF" />
+                        <Button x:Name="GuideButton" Click="GuideButton_Click" Content="?" FontSize="15" Padding="6,0" Background="Transparent" BorderThickness="0" Foreground="#F6FFFFFF" ToolTipService.ToolTip="使用引导" />
+                        <Button x:Name="UndoButton" Click="UndoButton_Click" Content="↶" FontSize="18" Padding="6,0" Background="Transparent" BorderThickness="0" Foreground="#F6FFFFFF" IsEnabled="False" ToolTipService.ToolTip="撤销上次移动" />
+                        <Button x:Name="CollapseButton" Click="CollapseButton_Click" Content="−" FontSize="18" Padding="6,0" Background="Transparent" BorderThickness="0" Foreground="#F6FFFFFF" />
+                    </StackPanel>
+                </Grid>
+                <GridView x:Name="ItemsGrid"
+                          Grid.Row="1"
+                          Padding="14,6,14,4"
+                          IsItemClickEnabled="True"
+                          ItemClick="ItemsGrid_ItemClick"
+                          SelectionMode="None"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid x:Name="ItemsWrap" Orientation="Horizontal" MaximumRowsOrColumns="6" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="74" Spacing="4" HorizontalAlignment="Center" AllowDrop="True">
+                                <Border Width="52" Height="52" CornerRadius="15" Background="#35FFFFFF" BorderBrush="#80FFFFFF" BorderThickness="1">
+                                    <Grid>
+                                        <TextBlock Text="{Binding Glyph}" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding Icon}" Width="40" Height="40" Stretch="Uniform" />
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="{Binding Name}" Foreground="#F2FFFFFF" FontSize="11" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+                <Button x:Name="OverflowButton" Grid.Row="2" HorizontalAlignment="Left" Margin="14,0,0,4" Click="OverflowButton_Click" Background="#45FFFFFF" BorderBrush="#A0FFFFFF" BorderThickness="1" CornerRadius="10" Padding="8,1" Foreground="White" />
+                <TextBlock x:Name="DropHint" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="拖入文件以收纳" FontSize="10" Foreground="#CFFFFFFF" IsHitTestVisible="False" />
+                <Border x:Name="ResizeGrip" Grid.RowSpan="3" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="ResizeGrip_PointerPressed" PointerMoved="ResizeGrip_PointerMoved" PointerReleased="ResizeGrip_PointerReleased" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
